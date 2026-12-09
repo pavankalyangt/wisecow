@@ -1,0 +1,7 @@
+tls.key
+tls.crt
+*.pem
+kubeconfig*
+response
+__pycache__/
+*.log
