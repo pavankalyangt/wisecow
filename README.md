@@ -41,8 +41,8 @@ On every push to `main`:
 1. **build-and-push**: builds the image and pushes `ghcr.io/<owner>/wisecow:{latest,<sha>}`.
 2. **deploy**: applies `k8s/` and rolls the deployment to the new SHA tag.
 
-Required repo secret: `KUBE_CONFIG` = `base64 -w0 ~/.kube/config` of a cluster reachable by the runner
-(use a self-hosted runner for local clusters).
+The deploy job runs on a self-hosted runner on the same machine as the minikube cluster, so no kubeconfig secret is needed.
+Start the runner with `./run.cmd` in the `actions-runner` folder.
 
 ## TLS
 TLS terminates at the nginx Ingress using the `wisecow-tls` secret (HTTP is redirected to HTTPS).
